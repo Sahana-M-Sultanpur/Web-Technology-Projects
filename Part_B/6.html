@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Text Color</title>
+  <style>
+    body{
+        background-color:rgb(101, 155, 211);
+        color:rgb(221, 190, 190);
+    }
+    p{
+        font-size:30px;
+    }
+    div{
+        font-size:30px;
+    }
+    #purple1:hover{
+        color:purple;
+        cursor:grab;
+    }
+    #blue1:hover{
+        color:blue;
+        cursor:grab;
+    }
+  </style>
+</head>
+<body>
+<center>
+  <div>
+  <span id="highlight">Design is not just what it looks like and feels like.<strong>Design is how it works.</strong></span>
+  <p style="text-align:right">- Steve Jobs</p>
+  </div>
+
+  <div>
+    <span><input type="radio" id="purple" name="color" value="purple" onclick="changeTextColor('purple')" />Purple</span>
+    <span><input type="radio" id="blue" name="color" value="blue" onclick="changeTextColor('blue')" />Blue</span>   
+  </div>
+</center>
+  <script>
+	function changeTextColor(color) {
+  		document.getElementById("highlight").style.color = color;
+  	}
+ </script>
+</body>
+</html>

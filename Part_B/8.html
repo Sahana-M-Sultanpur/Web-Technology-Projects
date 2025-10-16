@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mouse Events Example</title>
+  <style>
+    body{
+        text-align:center;
+        margin-top:20px;
+        background:linear-gradient(rgb(114, 114, 201),lightblue,pink);
+        background-repeat:no-repeat;
+        background-attachment: fixed;
+    }
+    #questionButton {
+    text-align:center;
+    padding: 10px 20px;
+    font-size: 40px;
+    cursor: pointer;
+    background-color:lightblue;
+    color:blue;
+    font-style:italic;
+    }
+    #textElement {
+      font-size: 30px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <button id="questionButton">What is the capital of France?</button>
+  </div>
+
+  <div>
+    <p id="textElement">Click and hold to change my color!</p>
+  </div>
+
+<script>
+const questionButton = document.getElementById("questionButton");
+
+questionButton.addEventListener("mouseenter", function () {
+  questionButton.textContent = "Paris";
+});
+
+questionButton.addEventListener("mouseleave", function () {
+  questionButton.textContent = "What is the capital of France?";
+});
+
+const textElement = document.getElementById("textElement");
+
+textElement.addEventListener("mousedown", function () {
+  textElement.style.color = "red";
+});
+
+textElement.addEventListener("mouseup", function () {
+  textElement.style.color = "blue";
+});
+</script>
+</body>
+</html>

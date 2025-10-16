@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Event Listener Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background:linear-gradient(to top,rgb(126, 126, 180),white);
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            background:linear-gradient(to right,rgb(126, 126, 180),white);
+        }
+        button:hover{
+            color:lavender;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Listener Removal Example</h1>
+    <button id="clickMe">Click Me</button>
+    <button id="removeListener">Remove Listener</button>
+    <button id="reset">Reset</button>
+    <p id="message"></p>
+
+    <script>
+        const clickMeButton = document.getElementById("clickMe");
+        const removeListenerButton = document.getElementById("removeListener");
+        const resetButton = document.getElementById("reset");
+        const messageParagraph = document.getElementById("message");
+
+        function handleClick() {
+            messageParagraph.textContent = "Button was clicked!";
+        }
+        function addClickListener() {
+            clickMeButton.addEventListener('click', handleClick);
+        }
+        addClickListener();
+        removeListenerButton.addEventListener('click', () => {
+        clickMeButton.removeEventListener('click', handleClick);
+        messageParagraph.textContent = "Event listener removed. Button won't work anymore.";
+        });
+        resetButton.addEventListener('click', () => {
+            clickMeButton.removeEventListener('click', handleClick); 
+            addClickListener(); 
+            messageParagraph.textContent = "Reset complete. Button is active again.";
+        });
+    </script>
+</body>
+</html>

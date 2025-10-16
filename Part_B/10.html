@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Passenger Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            background-image:url("https://thumbs.dreamstime.com/b/old-rusty-train-railroad-logo-detailed-illustration-isolated-white-background-old-rusty-train-railroad-logo-detailed-347647693.jpg");
+            background-repeat:no-repeat;
+            background-position:bottom;
+            background-attachment: fixed;
+            background-size:400px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+        p{
+            font-size:40px;
+            color:orange;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: lightgreen;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+    <p>Railway Passenger Details</p>
+
+    <!-- Table to display passenger details -->
+    <table id="passengerTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Berth Preference</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be added here -->
+        </tbody>
+    </table>
+
+    <br>
+    <!-- Button to add new row -->
+    <button id="addRowBtn">Add Passenger</button>
+
+    <script>
+        // Get reference to the table body and the button
+        const tableBody = document.getElementById('passengerTable').getElementsByTagName('tbody')[0];
+        const addRowBtn = document.getElementById('addRowBtn');
+
+        // Add event listener to the button
+        addRowBtn.addEventListener('click', function() {
+            // Create a new row
+            const newRow = tableBody.insertRow();
+
+            // Create and append input cells for Name, Age, and Berth Preference
+            const nameCell = newRow.insertCell(0);
+            const ageCell = newRow.insertCell(1);
+            const berthCell = newRow.insertCell(2);
+
+            // Name input field
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.placeholder = 'Enter Name';
+            nameInput.required = true; // Added validation
+            nameInput.maxLength = 50; // Max length for input
+            nameCell.appendChild(nameInput);
+
+            // Age input field
+            const ageInput = document.createElement('input');
+            ageInput.type = 'number';
+            ageInput.placeholder = 'Enter Age';
+            ageInput.required = true; // Added validation
+            ageInput.min = 1; // Minimum value
+            ageInput.max = 120; // Maximum value
+            ageCell.appendChild(ageInput);
+
+            // Berth Preference dropdown
+            const berthSelect = document.createElement('select');
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = 'Select Berth';
+            defaultOption.disabled = true;
+            defaultOption.selected = true;
+
+            const option1 = document.createElement('option');
+            option1.value = 'Lower';
+            option1.textContent = 'Lower';
+            const option2 = document.createElement('option');
+            option2.value = 'Middle';
+            option2.textContent = 'Middle';
+            const option3 = document.createElement('option');
+            option3.value = 'Upper';
+            option3.textContent = 'Upper';
+
+            berthSelect.appendChild(defaultOption);
+            berthSelect.appendChild(option1);
+            berthSelect.appendChild(option2);
+            berthSelect.appendChild(option3);
+
+            berthCell.appendChild(berthSelect);
+        });
+    </script>
+
+</body>
+</html>

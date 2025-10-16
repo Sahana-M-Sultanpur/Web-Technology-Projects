@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Park Resort Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            font-weight: bold;
+            font-size: 20px;
+            background-attachment: fixed;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPOxNvXfJoGkHAmZ2mXDIGgdgdhKNQexEtrQ&s");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        p{
+            color:white;
+            font-size:50px;
+        }
+        .form-container, table {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            color:green;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            color:green;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        input[type="text"], input[type="date"], select {
+            width: calc(100% - 16px);
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+            border: 1px solid black;;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: red;
+            font-size: 16px;
+        }
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            .form-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <p>National Park Resort - Room Booking</p>
+
+    <div class="form-container">
+        <label for="bookingNumber">Booking Number: </label>
+        <input type="text" id="bookingNumber" placeholder="Enter booking number" aria-label="Booking Number">
+
+        <label for="roomType">Room Type: </label>
+        <select id="roomType" aria-label="Room Type">
+            <option value="Non-AC">Non-AC</option>
+            <option value="AC">AC</option>
+            <option value="Premium Suite">Premium Suite</option>
+        </select>
+
+        <button onclick="addGuest()">Add Guest</button>
+    </div>
+
+    <table id="guestTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Check-in Date</th>
+                <th>Room Preference</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Guest rows will be added here -->
+        </tbody>
+    </table>
+
+    <p id="error" class="error"></p>
+
+    <button onclick="submitBooking()">Submit Booking</button>
+
+    <script>
+        let guestCount = 0;
+        const maxGuests = 4;
+        const minGuests = 3;
+
+        function addGuest() {
+            if (guestCount >= maxGuests) {
+                document.getElementById("error").textContent = "You cannot add more than " + maxGuests + " guests.";
+                return;
+            }
+
+            document.getElementById("error").textContent = "";
+
+            const table = document.getElementById("guestTable").getElementsByTagName('tbody')[0];
+            const row = table.insertRow();
+
+            const cell1 = row.insertCell(0);
+            const cell2 = row.insertCell(1);
+            const cell3 = row.insertCell(2);
+            const cell4 = row.insertCell(3);
+
+            cell1.innerHTML = '<input type="text" placeholder="Enter Name" aria-label="Guest Name">';
+            cell2.innerHTML = '<input type="date" aria-label="Check-in Date">';
+            cell3.innerHTML = '<select aria-label="Room Preference"><option value="Non-AC">Non-AC</option><option value="AC">AC</option><option value="Premium Suite">Premium Suite</option></select>';
+            cell4.innerHTML = '<button onclick="removeGuest(this)">Remove</button>';
+
+            guestCount++;
+        }
+
+        function removeGuest(button) {
+            const row = button.parentElement.parentElement;
+            row.parentElement.removeChild(row);
+            guestCount--;
+        }
+
+        function submitBooking() {
+            const bookingNumber = document.getElementById("bookingNumber").value.trim();
+            const roomType = document.getElementById("roomType").value;
+
+            if (!/^\d+$/.test(bookingNumber)) {
+                document.getElementById("error").textContent = "Booking number must be a valid number.";
+                return;
+            }
+
+            if (guestCount < minGuests) {
+                document.getElementById("error").textContent = "You must add at least " + minGuests + " guests.";
+                return;
+            }
+
+            const guests = [];
+            const rows = document.getElementById("guestTable").getElementsByTagName('tbody')[0].rows;
+            for (let row of rows) {
+                const name = row.cells[0].getElementsByTagName('input')[0].value.trim();
+                const checkinDate = row.cells[1].getElementsByTagName('input')[0].value;
+                const roomPreference = row.cells[2].getElementsByTagName('select')[0].value;
+
+                if (!name || !checkinDate) {
+                    document.getElementById("error").textContent = "Please fill in all fields for each guest.";
+                    return;
+                }
+
+                const today = new Date().toISOString().split('T')[0];
+                if (checkinDate < today) {
+                    document.getElementById("error").textContent = "Check-in date cannot be in the past.";
+                    return;
+                }
+
+                guests.push({ name, checkinDate, roomPreference });
+            }
+
+            alert("Booking Successful! \nBooking Number: " + bookingNumber + "\nRoom Type: " + roomType + "\nGuests: " + JSON.stringify(guests));
+        }
+    </script>
+
+</body>
+</html>

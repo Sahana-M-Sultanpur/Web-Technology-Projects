@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Case Converter</title>
+    <style>
+        body{
+            background-color:black;
+            color:rgb(157, 191, 212);
+            font-size:25px;
+            text-align:center;
+            
+        }
+        p{
+            font-size:40px;
+            text-align:center;
+            text-decoration:2px underline;
+        }
+        button{
+            background-color:rgb(95, 113, 151);
+            color:white;
+            font-size:20px;
+        }
+        button:hover{
+            color:rgb(162, 210, 162);
+        }
+    </style>
+</head>
+<body>
+
+    <p>Text Case Converter</p>
+    
+    <!-- Input Text Field -->
+    <label for="inputText">Enter Text:</label>
+    <input type="text" id="inputText" placeholder="Enter text here"><br><br>
+    
+    <!-- Radio Buttons to select text case -->
+    <label><input type="radio" name="caseOption" value="uppercase"> Uppercase</label><br>
+    <label><input type="radio" name="caseOption" value="lowercase"> Lowercase</label><br><br>
+    
+    <!-- Button to convert text case -->
+    <button onclick="convertTextCase()">Convert Text Case</button><br><br>
+    
+    <!-- Result Text Field -->
+    <label for="resultText">Result Text:</label>
+    <input type="text" id="resultText" readonly><br><br>
+
+    <!-- Reset Button -->
+    <button onclick="resetForm()">Reset</button>
+
+    <script>
+        // Function to convert text case
+        function convertTextCase() {
+            // Get the input text and selected radio button value
+            var inputText = document.getElementById("inputText").value;
+            var caseOption = document.querySelector('input[name="caseOption"]:checked');
+            
+            // If no radio button is selected
+            if (!caseOption) {
+                alert("Please select a text case option.");
+                return;
+            }
+
+            // Convert text based on selected option
+            if (caseOption.value === "uppercase") {
+                document.getElementById("resultText").value = inputText.toUpperCase();
+            } else if (caseOption.value === "lowercase") {
+                document.getElementById("resultText").value = inputText.toLowerCase();
+            }
+        }
+
+        // Function to reset the form
+        function resetForm() {
+            // Reset the input fields and radio buttons
+            document.getElementById("inputText").value = '';
+            document.getElementById("resultText").value = '';
+            var radioButtons = document.querySelectorAll('input[name="caseOption"]');
+            radioButtons.forEach(function(radio) {
+                radio.checked = false;
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories Order Form</title>
+    <style>
+        body {
+            background-color: #ccbee4;
+            background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_f3HXgDo7tmg4muQI-ysXLiOodvBMk9z26A&s");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: 50%;
+            background-position: right;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <form onsubmit="return validateForm();">
+        <p style="background-color: #8766c2; text-align: center; color: lavender; font-size: 50px">Accessories Order Form</p>
+        <table border="1">
+            <tr>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td>Ethernet Cable (2 m.)</td>
+                <td>Rs. 150</td>
+                <td><input type="number" id="cableQty" min="0" onchange="calculateTotal()"></td>
+            </tr>
+            <tr>
+                <td>Router</td>
+                <td>Rs. 3000</td>
+                <td><input type="number" id="routerQty" min="0" onchange="calculateTotal()"></td>
+            </tr>
+            <tr>
+                <td>Adapter</td>
+                <td>Rs. 280</td>
+                <td><input type="number" id="adapterQty" min="0" onchange="calculateTotal()"></td>
+            </tr>
+        </table>
+        <br>
+        <label>Total Cost (incl. Shipping Charges): </label>
+        <input type="text" id="totalCost" readonly>
+        <br><br>
+        <h3>Payment Mode</h3>
+        <label><input type="radio" name="paymentMode" value="debitCredit"> Debit/Credit Cards</label><br>
+        <label><input type="radio" name="paymentMode" value="upi"> UPI (PhonePe/GooglePay/BHIM)</label><br>
+        <label><input type="radio" name="paymentMode" value="netBanking"> Net Banking</label><br>
+        <label><input type="radio" name="paymentMode" value="cod"> Cash on Delivery</label><br>
+        <br>
+        <h3>Shipping Address</h3>
+        <label>Customer Full Name: <input type="text" id="shippingName" required></label><br><br>
+        <label>Locality: <input type="text" id="shippingLocality" required></label><br><br>
+        <label>City: <input type="text" id="shippingCity" required></label><br><br>
+        <label>State:
+            <select id="shippingState" required>
+                <option value="">--Select your state--</option>
+                <option value="state1">State 1</option>
+                <option value="state2">State 2</option>
+            </select>
+        </label><br><br>
+        <label>PIN: <input type="text" id="shippingPin" pattern="\d{6}" title="6-digit PIN" required></label><br>
+        <br>
+        <h3>Billing Address</h3>
+        <label><input type="checkbox" id="sameAddress" onchange="copyShippingAddress()"> Same as shipping address</label><br><br>
+        <label>Customer Full Name: <input type="text" id="billingName" required></label><br><br>
+        <label>Locality: <input type="text" id="billingLocality" required></label><br><br>
+        <label>City: <input type="text" id="billingCity" required></label><br><br>
+        <label>State:
+            <select id="billingState" required>
+                <option value="">--Select your state--</option>
+                <option value="state1">State 1</option>
+                <option value="state2">State 2</option>
+            </select>
+        </label><br><br>
+        <label>PIN: <input type="text" id="billingPin" pattern="\d{6}" title="6-digit PIN" required></label><br>
+        <br>
+        <button type="submit">Submit Order</button>
+        <button type="reset" onclick="document.getElementById('totalCost').value = '';">Clear Order Form</button>
+    </form>
+
+    <script>
+        function calculateTotal() {
+            const prices = { cable: 150, router: 3000, adapter: 280 };
+            const cableQty = parseInt(document.getElementById("cableQty").value) || 0;
+            const routerQty = parseInt(document.getElementById("routerQty").value) || 0;
+            const adapterQty = parseInt(document.getElementById("adapterQty").value) || 0;
+
+            let total = (cableQty * prices.cable) + (routerQty * prices.router) + (adapterQty * prices.adapter);
+
+            const shippingCharges = total >= 1000 ? 0 : total * 0.15;
+            total += shippingCharges;
+
+            document.getElementById("totalCost").value = `Rs. ${total.toFixed(2)}`;
+        }
+
+        function validateForm() {
+            const paymentModes = document.getElementsByName("paymentMode");
+            let paymentSelected = false;
+
+            for (let mode of paymentModes) {
+                if (mode.checked) {
+                    paymentSelected = true;
+                    break;
+                }
+            }
+
+            if (!paymentSelected) {
+                alert("Please select a payment mode.");
+                return false;
+            }
+            return true;
+        }
+
+        function copyShippingAddress() {
+            if (document.getElementById("sameAddress").checked) {
+                document.getElementById("billingName").value = document.getElementById("shippingName").value;
+                document.getElementById("billingLocality").value = document.getElementById("shippingLocality").value;
+                document.getElementById("billingCity").value = document.getElementById("shippingCity").value;
+                document.getElementById("billingState").value = document.getElementById("shippingState").value;
+                document.getElementById("billingPin").value = document.getElementById("shippingPin").value;
+            } else {
+                document.getElementById("billingName").value = "";
+                document.getElementById("billingLocality").value = "";
+                document.getElementById("billingCity").value = "";
+                document.getElementById("billingState").value = "";
+                document.getElementById("billingPin").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
